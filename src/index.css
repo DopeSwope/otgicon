@@ -1,0 +1,157 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 14% 96%;
+    --foreground: 224 71.4% 4.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 71.4% 4.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 71.4% 4.1%;
+    --primary: 28 74% 41%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 220 14% 10%;
+    --muted: 220 14% 90%;
+    --muted-foreground: 220 8.9% 46.1%;
+    --accent: 31 54% 64%;
+    --accent-foreground: 224 71.4% 4.1%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 28 74% 41%;
+    --radius: 0.5rem;
+    
+    --sunset-peach: #FFB88C;
+    --sunset-coral: #FF8C6B;
+    --sunset-amber: #FFB347;
+    --sunset-violet: #9B7BA8;
+
+    /* Responsive Breakpoints & Scales */
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 11%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 11%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 28 74% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 31 54% 64%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 28 74% 51%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    /* Mobile-first base font size ensuring readability */
+    font-size: 16px;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+    font-family: 'Manrope', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* Base touch target size for interactive elements */
+  button, 
+  [role="button"],
+  input,
+  select,
+  textarea,
+  a.touch-friendly {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+@layer utilities {
+  .font-playfair {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  
+  @keyframes sunsetGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .bg-sunset-gradient {
+    background: linear-gradient(-45deg, var(--sunset-peach), var(--sunset-coral), var(--sunset-amber), var(--sunset-violet), var(--sunset-peach));
+    background-size: 400% 400%;
+    animation: sunsetGradient 15s linear infinite;
+  }
+
+  @keyframes scrollLeftToRight {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes scrollRightToLeft {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  .animate-scroll-left-1 { animation: scrollLeftToRight 30s linear infinite; }
+  .animate-scroll-right { animation: scrollRightToLeft 40s linear infinite; }
+  .animate-scroll-left-2 { animation: scrollLeftToRight 35s linear infinite; }
+  .hover-pause:hover { animation-play-state: paused; }
+  
+  .photo-warm-filter {
+    filter: sepia(15%) brightness(105%) contrast(95%) saturate(85%);
+    transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Currency Utility Classes */
+  .currency-input-wrapper {
+    @apply relative flex items-center w-full;
+  }
+  .currency-symbol {
+    @apply absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground z-10 pointer-events-none;
+  }
+  .currency-input {
+    @apply pl-8;
+  }
+  .currency-text {
+    @apply font-medium tracking-tight whitespace-nowrap;
+  }
+
+  /* Responsive Grid Utilities */
+  .responsive-grid {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8;
+  }
+}
